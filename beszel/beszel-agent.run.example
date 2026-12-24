@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/sh
+cd /data/data/com.termux/files/home/beszel || exit 1
+exec su -c 'FILESYSTEM="/data" LISTEN="45876" KEY="YOUR_BESZEL_PUBLIC_KEY" TOKEN="YOUR_BESZEL_TOKEN" HUB_URL="http://127.0.0.1:8090" ./beszel-agent' 2>&1

@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/sh
+cd /data/data/com.termux/files/home/beszel || exit 1
+exec ./beszel serve --http 0.0.0.0:8090 2>&1

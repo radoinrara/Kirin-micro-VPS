@@ -1,0 +1,25 @@
+#!/data/data/com.termux/files/usr/bin/bash
+su -c '
+CAP=$(cat /sys/class/power_supply/Battery/capacity)
+STATUS=$(cat /sys/class/power_supply/Battery/status)
+HEALTH=$(cat /sys/class/power_supply/Battery/health)
+CYCLES=$(cat /sys/class/power_supply/Battery/cycle_count)
+CURR=$(cat /sys/class/power_supply/Battery/current_now)
+TEMP_RAW=$(cat /sys/class/power_supply/Battery/temp)
+VOLT_RAW=$(cat /sys/class/power_supply/Battery/voltage_now)
+CHG=$(cat /sys/class/hw_power/charger/charge_data/enable_charger)
+VBUS=$(cat /sys/class/hw_power/charger/charge_data/Vbus 2>/dev/null)
+IBUS=$(cat /sys/class/hw_power/charger/charge_data/Ibus 2>/dev/null)
+
+TEMP_C=$((TEMP_RAW / 10)).$((TEMP_RAW % 10))
+VOLT_V=$((VOLT_RAW / 1000000)).$(( (VOLT_RAW % 1000000) / 10000 ))
+
+echo "=== Battery & Power Status ==="
+echo "Battery Level   : ${CAP}% (${STATUS})"
+echo "Charger Switch  : ${CHG} (1=On, 0=Bypass)"
+echo "Battery Current : ${CURR} mA"
+echo "Battery Temp    : ${TEMP_C} °C"
+echo "Battery Voltage : ${VOLT_V} V"
+echo "USB Input       : ${VBUS:-N/A} mV / ${IBUS:-N/A} mA"
+echo "Battery Health  : ${HEALTH} (${CYCLES} cycles)"
+'

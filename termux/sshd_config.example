@@ -1,0 +1,6 @@
+Port 8022
+PubkeyAuthentication yes
+PasswordAuthentication no
+ChallengeResponseAuthentication no
+PrintMotd no
+Subsystem sftp /data/data/com.termux/files/usr/libexec/sftp-server
