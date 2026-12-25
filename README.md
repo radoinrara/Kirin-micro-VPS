@@ -99,6 +99,19 @@ Reboot your phone (`su -c "reboot"`):
 
 ---
 
+### ⚠️ Important Caveats & Known Issues
+
+1. **Termux DNS Stops Working in Headless Mode (Install Ubuntu `chroot` First!):**
+   - When `headless.sh` runs `stop`, Android shuts down `system_server`, which clears `netd` DNS resolution for native Termux apps (`bionic` libc). As a result, `pkg install`, `curl` by hostname, and `git` inside Termux will fail to resolve domains while headless mode is active.
+   - **Recommended Workaround:** Set up your **Ubuntu ARM64 `chroot`** (e.g., in `/data/local/ubuntu` with `nameserver 1.1.1.1` in `/etc/resolv.conf`) and install your main Termux packages **before** enabling `start_services.sh`. Programs inside Ubuntu `chroot` use standard Linux `glibc` and resolve DNS directly via `/etc/resolv.conf` 24/7, even when Android is completely stopped.
+   - For standalone daemons in Termux (like **Shadowsocks**), configure an explicit DNS server inside the app config (e.g., `"dns": "1.1.1.1"`).
+
+2. **Wi-Fi Auto-Reconnect After Modem Reboot:**
+   - Because `system_server` is stopped in headless mode, the phone will not automatically reconnect to Wi-Fi if your router/modem reboots or drops the connection.
+   - A lightweight `wpa_cli` watchdog solution is planned and **coming soon**. If you have tested a clean auto-reconnect script for Kirin/Hisilicon `wpa_supplicant` in headless mode, **contributions and Pull Requests are very welcome!**
+
+---
+
 ### 🎯 What Next? Install Anything You Want!
 With **~3.17 GB of free RAM**, **6 GB of hybrid ZRAM/swap**, and **24/7 battery bypass** running smoothly, your phone is now a true Linux micro-VPS ready for whatever you want to self-host:
 - **Linux `chroot` / `proot-distro` Environments:** Run full **Ubuntu** or **Debian** ARM64 containers for standard Linux packages and services.
